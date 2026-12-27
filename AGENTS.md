@@ -24,6 +24,10 @@ Programación Práctica is a static-export learning platform for practical Pytho
 4. `scripts/validate-*.mjs` and `npm run check` — validation rules.
 5. `release/` manifests/inventories — release-candidate evidence.
 
+For block counts and deployment evidence, see [Inventario y publicación](README.md#inventario-y-publicación).
+B2 publication flags are required authoring metadata. Check the deployed
+study routes for availability and keep RC1 evidence tied to its original revision.
+
 ## Definition of done
 
 Run `npm run check`. A change is not complete if the canonical check fails.

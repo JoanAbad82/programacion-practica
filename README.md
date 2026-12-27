@@ -4,9 +4,8 @@
 
 
 Plataforma de aprendizaje local para aprender a leer, entender y modificar
-código con Python y PowerShell. Todo el contenido está validado en el
-repositorio y la aplicación no necesita backend: se publica como sitio
-estático.
+código con Python y PowerShell. La aplicación se publica como sitio estático y funciona
+sin backend.
 
 ## Objetivo
 
@@ -14,12 +13,35 @@ Construir una base práctica de programación con estudio guiado, práctica
 objetiva y recuperación activa, midiendo el dominio **por concepto** y no por
 mera exposición.
 
+## Inventario y publicación
+
+| Bloque | Unidades | Conceptos | Preguntas | Tarjetas |
+| --- | ---: | ---: | ---: | ---: |
+| [B1 · Fundamentos y Comandos Básicos](content/block-1/manifest.json) | 12 | 56 | 200 | 80 |
+| [B2 · Automatización práctica con archivos y datos](content/block-2/manifest.json) | 12 | 72 | 240 | 96 |
+| **Total** | **24** | **128** | **440** | **176** |
+
+Los manifiestos enlazados definen las cantidades por bloque. La portada
+(`app/page.tsx`) suma ambos y `app/estudiar/page.tsx` muestra el desglose.
+`PROJECT_STATUS.json` describe el estado general del proyecto.
+
+**Autoría de B2.** Su README y los informes de preparación describen etapas
+anteriores. El validador `scripts/validate-block2-content.mjs` exige conservar
+en el manifiesto la marca `NOT_PUBLISHED` y la rama de creación. Estos campos
+describen el origen del bloque. El esquema `schemas/block-manifest.schema.json`
+es específico de B1.
+
+**Publicación observada el 27/12/2026.** [Estudiar](https://programacion-practica.pages.dev/estudiar)
+mostraba ambos bloques disponibles y sus dos índices eran accesibles. Para
+conocer el estado de otro despliegue, comprueba sus rutas y el desglose.
+Esta observación no certifica cada ejercicio ni identifica el commit servido.
+
 ## Funciones
 
-- **Estudiar**: Bloque 1 con 12 unidades canónicas y 56 conceptos.
-- **Tests**: 200 preguntas validadas con 4 modos (bloque, unidad, repaso de
+- **Estudiar**: unidades de ambos bloques organizadas por concepto.
+- **Tests**: preguntas con 4 modos (bloque, unidad, repaso de
   errores y adaptativo) y sesiones de 10, 20 o 30 preguntas.
-- **Tarjetas**: 80 flashcards con repetición adaptativa y tres valoraciones
+- **Tarjetas**: flashcards con repetición adaptativa y tres valoraciones
   (no la sabía / dudé / la sabía).
 - **Progreso**: dominio unificado por concepto a partir de estudio, tests y
   tarjetas.
@@ -69,11 +91,13 @@ npm run test:e2e              # Playwright contra out/ servido estáticamente
 npm run test:e2e:install      # instala Chromium para Playwright
 npm run qa:http               # smoke HTTP de 16 rutas sobre out/
 npm audit --omit=dev          # dependencias de producción
-node scripts/qa-source-inventory.mjs --verify   # inventario SHA-256 del código fuente
+node scripts/qa-source-inventory.mjs --verify   # comparación con el inventario histórico RC1
 ```
 
-Recuentos canónicos verificados por los validadores: **12 unidades, 56
-conceptos, 200 preguntas y 80 flashcards**.
+Los archivos de `release/RC1_*` y los informes de QA de cada versión
+documentan esa candidata. Un desfase de `--verify` frente a RC1 indica
+diferencias de fuentes. Para validar la revisión actual usa `npm run check`
+y conserva los informes históricos sin regenerarlos.
 
 GitHub Actions ejecuta `npm run check` sobre Node.js 24.13.0 en cada pull request y push a `main`, de modo que los validadores, lint, typecheck, tests, build y QA del export estático quedan visibles como evidencia pública.
 
@@ -91,7 +115,7 @@ Pages Functions, Workers, SSR ni backend.
 | Root directory | raíz del repositorio |
 
 `next build` genera `out/` con `/`, `/estudiar`, `/estudiar/b1`,
-`/estudiar/b1/u01` … `/u12`, `/tests`, `/tarjetas`, `/progreso`, `/ajustes` y un
+`/estudiar/b2`, las rutas de unidad de cada bloque, `/tests`, `/tarjetas`, `/progreso`, `/ajustes` y un
 `404.html` propio. Las sesiones y los resultados de tests y tarjetas se
 reconstruyen desde los parámetros de la URL en el navegador, por lo que
 conservan su comportamiento en un sitio completamente estático.
@@ -115,7 +139,7 @@ progreso local.
 ```text
 app/          rutas (App Router) del sitio
 components/   UI de estudio, tests, tarjetas, progreso y ajustes
-content/      contenido canónico del Bloque 1 (unidades, conceptos, preguntas, tarjetas)
+content/      contenido canónico de B1 y B2 (unidades, conceptos, preguntas, tarjetas)
 lib/          motores, almacenamiento local, carga de contenido y helpers
 scripts/      validadores, auditorías, inventario y servidor estático de QA
 e2e/          escenarios Playwright
